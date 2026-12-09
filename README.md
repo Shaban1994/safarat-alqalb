@@ -1,6 +1,9 @@
 # دورة «اعرف ضغطك» – سفراء القلب 2027
 دليل الرفع على Cloudflare Pages مع جمع البيانات (مجاني)
 
+**الموقع الحي:** https://safarat-alqalb.pages.dev  
+**لوحة المتابعة:** https://safarat-alqalb.pages.dev/admin.html
+
 ## محتويات المجلد
 | الملف | الوظيفة |
 |---|---|
