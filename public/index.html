@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سفراء القلب | دورة التوعية بضغط الدم</title>
+<meta name="theme-color" content="#b3261e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f4; --card:#ffffff; --ink:#2a1f1d; --muted:#6f625e; --line:#eadfda;
+  --red:#b3261e; --red-soft:#fbe9e7; --green:#2e7d4f; --green-soft:#e6f4ec;
+  --amber:#b26a00; --amber-soft:#fff3df; --blue:#1f5fa8; --blue-soft:#e7f0fb;
+  --dark:#7a1010; --radius:16px; --shadow:0 2px 10px rgba(60,20,10,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.7}
+button,input,select{font:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 0 14px}
+.logo{width:42px;height:42px;flex:none}
+.brand b{display:block;font-size:1.05rem;line-height:1.3}
+.brand span{font-size:.82rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+h1{font-size:1.5rem;line-height:1.4;margin:.2em 0 .4em}
+h2{font-size:1.25rem;line-height:1.4;margin:.2em 0 .5em}
+h3{font-size:1.05rem;margin:.2em 0 .3em}
+p{margin:.3em 0 .8em}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:1rem}
+input:focus,select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0 6px;padding:12px;background:var(--bg);border-radius:12px;font-size:.9rem}
+.consent input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;background:var(--red);color:#fff;font-weight:700;cursor:pointer;min-height:48px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.btn.block{width:100%}
+.btn.link{background:none;color:var(--muted);padding:6px;min-height:auto;font-weight:600;text-decoration:underline}
+.err{color:var(--red);font-size:.88rem;min-height:1.4em;margin-top:6px}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.progress i{display:block;height:100%;background:var(--red);width:0;transition:width .4s}
+.axis{display:flex;gap:14px;align-items:center;width:100%;text-align:right;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;cursor:pointer;color:var(--ink)}
+.axis:hover{border-color:var(--red)}
+.axis .num{width:46px;height:46px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-weight:800;font-size:1.2rem;flex:none}
+.axis.done .num{background:var(--green);color:#fff}
+.axis.locked{opacity:.55;cursor:not-allowed}
+.axis .t{flex:1}
+.axis .t b{display:block;line-height:1.4}
+.axis .t span{font-size:.85rem;color:var(--muted)}
+.back{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 0;font-weight:600}
+/* steps */
+.step{text-align:center}
+.step svg{width:150px;height:150px;margin:4px auto 8px;display:block}
+.step .badge{display:inline-block;background:var(--red-soft);color:var(--red);font-weight:800;border-radius:99px;padding:2px 14px;font-size:.85rem}
+.step ul{text-align:right;padding-inline-start:20px;margin:.4em 0}
+.dots{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--red)}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:8px}
+.nav .btn{flex:1}
+/* bp table */
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.nums div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.nums b{display:block;font-size:1.6rem;color:var(--red);line-height:1.2}
+.cat{display:flex;gap:12px;align-items:center;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.cat .sw{width:14px;align-self:stretch;border-radius:6px;flex:none}
+.cat b{display:block;line-height:1.4}
+.cat .r{font-size:.95rem;direction:rtl}
+.c-green{background:var(--green-soft)} .c-green .sw{background:var(--green)}
+.c-amber{background:var(--amber-soft)} .c-amber .sw{background:var(--amber)}
+.c-red{background:var(--red-soft)} .c-red .sw{background:var(--red)}
+.c-dark{background:#f6dcdc} .c-dark .sw{background:var(--dark)}
+.c-blue{background:var(--blue-soft)} .c-blue .sw{background:var(--blue)}
+.row{display:flex;gap:10px}
+.row>div{flex:1;min-width:0}
+.result{margin-top:12px;border-radius:12px;padding:14px;display:none}
+.result.show{display:block}
+.types{display:grid;gap:10px}
+.type{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+/* flip cards */
+.flips{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.flips{grid-template-columns:1fr 1fr}}
+.flip{perspective:900px;height:190px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;justify-content:center}
+.flip .f{background:var(--red);color:#fff;align-items:center;text-align:center}
+.flip .f .ic{font-size:2.2rem;line-height:1}
+.flip .f b{font-size:1.1rem;margin-top:8px;line-height:1.4}
+.flip .f small{opacity:.85;margin-top:4px}
+.flip .b{background:var(--card);border:1.5px solid var(--red);transform:rotateY(180deg);font-size:.93rem;line-height:1.65}
+/* quiz */
+.q{margin-bottom:18px}
+.opt{display:block;width:100%;text-align:right;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;color:var(--ink)}
+.opt.ok{background:var(--green-soft);border-color:var(--green)}
+.opt.no{background:var(--red-soft);border-color:var(--red)}
+.opt:disabled{cursor:default}
+.why{font-size:.9rem;background:var(--bg);border-radius:10px;padding:10px 12px;display:none}
+.why.show{display:block}
+/* certificate */
+canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btns .btn{flex:1 1 180px}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:24px}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:.9rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.show{opacity:.95}
+@media print{
+  body *{visibility:hidden}
+  #certImg,#certImg *{visibility:visible}
+  #certImg{position:fixed;inset:0;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#b3261e" d="M24 43s-17-10.3-17-23A9.6 9.6 0 0 1 24 13.6 9.6 9.6 0 0 1 41 20c0 12.7-17 23-17 23z"/><path fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M11 25h7l3-6 4 11 3-5h9"/></svg>
+    <div class="brand"><b>سفراء القلب</b><span>دورة التوعية بضغط الدم</span></div>
+  </header>
+
+  <!-- ============ LOGIN ============ -->
+  <section id="v-login" class="hidden">
+    <div class="card">
+      <h1>أهلاً بك في دورة «اعرف ضغطك»</h1>
+      <p class="muted">ثلاثة محاور قصيرة واختبار من خمسة أسئلة، وفي النهاية تحصل على شهادة إتمام باسمك. تحتاج الدورة نحو 15 دقيقة.</p>
+      <form id="loginForm" novalidate>
+        <label for="fName">اسمك الكامل</label>
+        <input id="fName" type="text" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد">
+        <label for="fDoctor">اسم طبيبك</label>
+        <input id="fDoctor" type="text" maxlength="80" placeholder="مثال: سامر الحسن">
+        <label for="fGov">المحافظة</label>
+        <select id="fGov">
+          <option value="">اختر المحافظة</option>
+        </select>
+        <div class="consent">
+          <input id="fConsent" type="checkbox">
+          <label for="fConsent" style="margin:0;font-weight:400">أوافق على أن تحفظ <b>شركة ابن الهيثم للصناعات الدوائية</b> اسمي واسم طبيبي ومحافظتي ونتيجة الاختبار، لغرض متابعة الدورة وإصدار الشهادة وقياس فائدتها فقط، دون مشاركتها مع أي جهة أخرى.</label>
+        </div>
+        <div class="err" id="loginErr"></div>
+        <button class="btn block" type="submit">ابدأ الدورة</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ HUB ============ -->
+  <section id="v-hub" class="hidden">
+    <div class="card">
+      <h2 id="hello">أهلاً</h2>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="small muted" id="barTxt"></div>
+    </div>
+    <button class="axis" data-go="a1"><div class="num">1</div><div class="t"><b>5 خطوات أساسية لقياس الضغط</b><span>كيف تقيس ضغطك في البيت بشكل صحيح</span></div></button>
+    <button class="axis" data-go="a2"><div class="num">2</div><div class="t"><b>أنواع ضغط الدم</b><span>ماذا تعني أرقامك؟ وجرّب قراءتك بنفسك</span></div></button>
+    <button class="axis" data-go="a3"><div class="num">3</div><div class="t"><b>5 نصائح لالتزام أفضل بأدوية الضغط</b><span>المس كل بطاقة لتقرأ النصيحة</span></div></button>
+    <button class="axis" data-go="quiz" id="quizCard"><div class="num">✓</div><div class="t"><b>الاختبار والشهادة</b><span id="quizHint">يُفتح بعد إتمام المحاور الثلاثة</span></div></button>
+    <div style="text-align:center"><button class="btn link" id="switchUser">لست <span id="whoName"></span>؟ ابدأ باسم آخر</button></div>
+  </section>
+
+  <!-- ============ AXIS 1 ============ -->
+  <section id="v-a1" class="hidden">
+    <button class="back" data-go="hub">→ رجوع إلى المحاور</button>
+    <div class="card">
+      <h2>المحور الأول: 5 خطوات أساسية لقياس الضغط</h2>
+      <div id="stepBox" class="step"></div>
+      <div class="dots" id="stepDots"></div>
+      <div class="nav">
+        <button class="btn ghost" id="stepPrev">السابق</button>
+        <button class="btn" id="stepNext">التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AXIS 2 ============ -->
+  <section id="v-a2" class="hidden">
+    <button class="back" data-go="hub">→ رجوع إلى المحاور</button>
+    <div class="card">
+      <h2>المحور الثاني: أنواع ضغط الدم</h2>
+      <h3>ماذا يعني الرقمان؟</h3>
+      <div class="nums">
+        <div><b>130</b>الرقم الأعلى (الانقباضي)<br><span class="small muted">الضغط عندما ينقبض القلب ويدفع الدم</span></div>
+        <div><b>85</b>الرقم الأدنى (الانبساطي)<br><span class="small muted">الضغط عندما يرتاح القلب بين النبضات</span></div>
+      </div>
+      <h3>تصنيف القراءات في العيادة</h3>
+      <p class="small muted">حسب الإرشادات الأوروبية لأمراض القلب 2024. إذا وقع الرقمان في فئتين مختلفتين، تُحسب الفئة الأعلى.</p>
+      <div class="cat c-green"><div class="sw"></div><div><b>غير مرتفع</b><span class="r">الأعلى أقل من 120 والأدنى أقل من 70</span></div></div>
+      <div class="cat c-amber"><div class="sw"></div><div><b>مرتفع</b><span class="r">الأعلى من 120 إلى 139، أو الأدنى من 70 إلى 89</span></div></div>
+      <div class="cat c-red"><div class="sw"></div><div><b>ارتفاع ضغط الدم</b><span class="r">الأعلى 140 فأكثر، أو الأدنى 90 فأكثر</span></div></div>
+      <div class="cat c-dark"><div class="sw"></div><div><b>ارتفاع شديد يستدعي الانتباه</b><span class="r">180/110 فأكثر: أعد القياس بعد دقائق، وإن بقي مرتفعاً أو ظهر ألم صدر أو ضيق نفس أو صداع شديد أو ضعف في طرف، اطلب الإسعاف فوراً</span></div></div>
+      <div class="cat c-blue"><div class="sw"></div><div><b>منخفض</b><span class="r">أقل من 90/60 مع دوخة أو تعب: راجع طبيبك</span></div></div>
+      <p class="small muted">في القياس المنزلي يكون الحد أقل قليلاً: 135/85 فأكثر يُعد مرتفعاً.</p>
+    </div>
+
+    <div class="card">
+      <h3>جرّب: أدخل قراءتك</h3>
+      <div class="row">
+        <div><label for="sys">الرقم الأعلى</label><input id="sys" type="number" inputmode="numeric" min="50" max="300" placeholder="مثال 135"></div>
+        <div><label for="dia">الرقم الأدنى</label><input id="dia" type="number" inputmode="numeric" min="30" max="200" placeholder="مثال 85"></div>
+      </div>
+      <button class="btn block" id="classify" style="margin-top:12px">ما فئة قراءتي؟</button>
+      <div class="result" id="bpResult"></div>
+      <p class="small muted" style="margin-top:10px">قراءة واحدة لا تكفي للتشخيص. لا تغيّر دواءك بناءً عليها، واعرض قراءاتك على طبيبك.</p>
+    </div>
+
+    <div class="card">
+      <h3>أنواع أخرى يجب أن تعرفها</h3>
+      <div class="types">
+        <div class="type"><b>ارتفاع الضغط الانقباضي المعزول</b><p class="small">الرقم الأعلى مرتفع والأدنى طبيعي، مثل 150/80. شائع بعد سن الستين ويحتاج علاجاً ومتابعة مثل أي ارتفاع آخر.</p></div>
+        <div class="type"><b>ضغط «الرداء الأبيض»</b><p class="small">يرتفع الضغط في العيادة بسبب التوتر، ويكون طبيعياً في البيت. لذلك يطلب الطبيب أحياناً قياسات منزلية.</p></div>
+        <div class="type"><b>الضغط المقنّع</b><p class="small">العكس تماماً: طبيعي في العيادة ومرتفع في البيت. لا يُكشف إلا بالقياس المنزلي المنتظم.</p></div>
+      </div>
+      <button class="btn block" id="a2done" style="margin-top:14px">فهمت، أنهيت المحور الثاني</button>
+    </div>
+  </section>
+
+  <!-- ============ AXIS 3 ============ -->
+  <section id="v-a3" class="hidden">
+    <button class="back" data-go="hub">→ رجوع إلى المحاور</button>
+    <div class="card">
+      <h2>المحور الثالث: 5 نصائح لالتزام أفضل بأدوية الضغط</h2>
+      <p class="muted small">المس كل بطاقة لتقرأ النصيحة. <span id="flipCount">0 من 5</span></p>
+      <div class="flips" id="flips"></div>
+      <button class="btn block hidden" id="a3done" style="margin-top:14px">أنهيت المحور الثالث</button>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="v-quiz" class="hidden">
+    <button class="back" data-go="hub">→ رجوع إلى المحاور</button>
+    <div class="card">
+      <h2>الاختبار</h2>
+      <p class="muted small">خمسة أسئلة. تحتاج 4 إجابات صحيحة على الأقل للحصول على الشهادة، ويمكنك الإعادة.</p>
+      <div id="quizBox"></div>
+      <button class="btn block" id="quizSubmit" disabled>عرض النتيجة</button>
+      <div class="result" id="quizResult"></div>
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICATE ============ -->
+  <section id="v-cert" class="hidden">
+    <button class="back" data-go="hub">→ رجوع إلى المحاور</button>
+    <div class="card">
+      <h2>مبروك! هذه شهادتك</h2>
+      <div id="certImg"><canvas id="cert" width="1600" height="1130"></canvas></div>
+      <div class="btns">
+        <button class="btn" id="dl">تنزيل الشهادة</button>
+        <button class="btn ghost" id="pr">طباعة</button>
+      </div>
+      <p class="small muted" style="margin-top:12px">التقط صورة لك مع شهادتك وشاركها مع طبيبك، فهو شريكك في رحلة الحفاظ على قلبك.</p>
+    </div>
+  </section>
+
+  <footer>هذه المعلومات للتوعية ولا تغني عن استشارة الطبيب.<br>برعاية شركة ابن الهيثم للصناعات الدوائية</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var GOVS=["دمشق","ريف دمشق","حلب","حمص","حماة","اللاذقية","طرطوس","إدلب","درعا","السويداء","القنيطرة","دير الزور","الرقة","الحسكة"];
+var KEY="sq_course_v1", QKEY="sq_queue_v1", PASS=4;
+
+/* ---------- storage (safe) ---------- */
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function del(k){try{localStorage.removeItem(k)}catch(e){}}
+var S=load(KEY,null);
+
+function $(id){return document.getElementById(id)}
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(function(){el.classList.remove("show")},2200)}
+function uuid(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  var b=new Uint8Array(16);(window.crypto||window.msCrypto).getRandomValues(b);
+  b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+  var h=Array.prototype.map.call(b,function(x){return(x+256).toString(16).slice(1)}).join("");
+  return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20);
+}
+
+/* ---------- server sync with offline queue ---------- */
+function post(path,body){
+  return fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true})
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()});
+}
+function send(path,body){
+  return post(path,body).catch(function(){
+    var q=load(QKEY,[]);q.push({p:path,b:body});save(QKEY,q.slice(-50));
+  });
+}
+function flush(){
+  var q=load(QKEY,[]);if(!q.length)return;
+  save(QKEY,[]);
+  q.reduce(function(pr,it){return pr.then(function(){return send(it.p,it.b)})},Promise.resolve());
+}
+
+/* ---------- views ---------- */
+var VIEWS=["login","hub","a1","a2","a3","quiz","cert"];
+function show(v){
+  if(v!=="login"&&!S){v="login"}
+  if(v==="quiz"&&!allAxes()){toast("أكمل المحاور الثلاثة أولاً");v="hub"}
+  if(v==="cert"&&!S.passed){v="hub"}
+  VIEWS.forEach(function(x){$("v-"+x).classList.toggle("hidden",x!==v)});
+  if(v==="hub")renderHub();
+  if(v==="a1")renderStep();
+  if(v==="a3")renderFlips();
+  if(v==="quiz")renderQuiz();
+  if(v==="cert")drawCert();
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-go]");
+  if(!t)return;
+  if(t.classList.contains("locked")){toast("أكمل المحاور الثلاثة أولاً");return}
+  show(t.getAttribute("data-go"));
+});
+
+/* ---------- login ---------- */
+var sel=$("fGov");
+GOVS.forEach(function(g){var o=document.createElement("option");o.value=g;o.textContent=g;sel.appendChild(o)});
+function clean(s){return String(s||"").replace(/[<>\u0000-\u001f]/g,"").replace(/\s+/g," ").trim()}
+function stripDr(s){return s.replace(/^(الدكتورة|الدكتور|دكتورة|دكتور|د\s*\.|د\s)\s*/,"").trim()}
+$("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=clean($("fName").value), doc=stripDr(clean($("fDoctor").value)), gov=sel.value, ok=$("fConsent").checked, err=$("loginErr");
+  if(name.length<2){err.textContent="اكتب اسمك من فضلك";$("fName").focus();return}
+  if(doc.length<2){err.textContent="اكتب اسم طبيبك من فضلك";$("fDoctor").focus();return}
+  if(!gov){err.textContent="اختر المحافظة";sel.focus();return}
+  if(!ok){err.textContent="نحتاج موافقتك للمتابعة";return}
+  err.textContent="";
+  S={id:uuid(),name:name,doctor:doc,gov:gov,axes:{},passed:false,first:null,best:0,date:null};
+  save(KEY,S);
+  send("/api/start",{id:S.id,name:name,doctor:doc,governorate:gov,consent:true});
+  show("hub");
+});
+$("switchUser").addEventListener("click",function(){
+  if(!confirmSwitch())return;
+  del(KEY);S=null;$("loginForm").reset();show("login");
+});
+function confirmSwitch(){return true}
+
+/* ---------- hub ---------- */
+function allAxes(){return S&&S.axes.a1&&S.axes.a2&&S.axes.a3}
+function markAxis(k,n){
+  if(S.axes[k])return;
+  S.axes[k]=true;save(KEY,S);
+  send("/api/progress",{id:S.id,event:"axis",step:n});
+  toast("أحسنت! أنهيت المحور "+["","الأول","الثاني","الثالث"][n]);
+}
+function renderHub(){
+  $("hello").textContent="أهلاً "+S.name.split(" ")[0];
+  $("whoName").textContent=S.name;
+  var n=(S.axes.a1?1:0)+(S.axes.a2?1:0)+(S.axes.a3?1:0)+(S.passed?1:0);
+  $("bar").style.width=(n*25)+"%";
+  $("barTxt").textContent=S.passed?"أتممت الدورة. يمكنك فتح شهادتك من بطاقة الاختبار.":"أنجزت "+n+" من 4 مراحل";
+  ["a1","a2","a3"].forEach(function(k){
+    var b=document.querySelector('.axis[data-go="'+k+'"]');b.classList.toggle("done",!!S.axes[k]);
+    b.querySelector(".num").textContent=S.axes[k]?"✓":k.slice(1);
+  });
+  var q=$("quizCard");
+  q.classList.toggle("locked",!allAxes());
+  q.classList.toggle("done",!!S.passed);
+  q.setAttribute("data-go",S.passed?"cert":"quiz");
+  $("quizHint").textContent=S.passed?"اضغط لعرض شهادتك":(allAxes()?"جاهز؟ خمسة أسئلة فقط":"يُفتح بعد إتمام المحاور الثلاثة");
+}
+
+/* ---------- axis 1: steps ---------- */
+var ico=function(inner){return '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fbe9e7"/>'+inner+'</svg>'};
+var STEPS=[
+ {t:"استعدّ قبل القياس",svg:ico('<rect x="30" y="38" width="34" height="44" rx="6" fill="#fff" stroke="#b3261e" stroke-width="4"/><path d="M64 48h8a8 8 0 0 1 0 16h-8" fill="none" stroke="#b3261e" stroke-width="4"/><path d="M24 24l72 72" stroke="#7a1010" stroke-width="6" stroke-linecap="round"/>'),
+  b:["لا تشرب القهوة أو الشاي ولا تدخّن قبل القياس بـ30 دقيقة.","لا تمارس رياضة أو مجهوداً قبله بـ30 دقيقة.","أفرغ المثانة قبل القياس."]},
+ {t:"اجلس بهدوء 5 دقائق",svg:ico('<path d="M44 30v44h34v22" fill="none" stroke="#b3261e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="34" r="9" fill="#b3261e"/><path d="M64 44v26h-18M64 54h14" stroke="#b3261e" stroke-width="6" stroke-linecap="round"/><path d="M70 70v26" stroke="#b3261e" stroke-width="6" stroke-linecap="round"/>'),
+  b:["اجلس على كرسي وظهرك مسنود.","ضع قدميك على الأرض ولا تضع ساقاً فوق ساق.","ارتح 5 دقائق قبل أن تبدأ."]},
+ {t:"ضع الكُمّ في المكان الصحيح",svg:ico('<rect x="38" y="30" width="22" height="62" rx="10" fill="#fff" stroke="#b3261e" stroke-width="4"/><rect x="34" y="46" width="30" height="22" rx="4" fill="#b3261e"/><path d="M64 57h22" stroke="#7a1010" stroke-width="4" stroke-dasharray="4 4"/><path d="M84 46c6 0 10 5 10 11s-4 11-10 11" fill="#7a1010"/>'),
+  b:["لُفّ الكُمّ على أعلى الذراع العاري، لا فوق الملابس.","اجعله بمستوى القلب، والذراع مسنودة على طاولة.","استخدم كُمّاً مناسباً لحجم ذراعك."]},
+ {t:"لا تتكلم، وخذ قراءتين",svg:ico('<rect x="32" y="34" width="56" height="50" rx="10" fill="#fff" stroke="#b3261e" stroke-width="4"/><text x="60" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="#b3261e" font-family="Tahoma">128</text><text x="60" y="76" text-anchor="middle" font-size="13" fill="#7a1010" font-family="Tahoma">82</text><path d="M40 96l40-70" stroke="#7a1010" stroke-width="0" />'),
+  b:["لا تتكلم ولا تتحرك أثناء القياس.","خذ قراءتين بينهما دقيقة أو دقيقتان.","إن اختلفتا كثيراً، خذ قراءة ثالثة."]},
+ {t:"سجّل قراءاتك وشاركها",svg:ico('<rect x="36" y="26" width="48" height="68" rx="6" fill="#fff" stroke="#b3261e" stroke-width="4"/><path d="M46 44h28M46 56h28M46 68h18" stroke="#b3261e" stroke-width="4" stroke-linecap="round"/><path d="M70 74l6 6 12-14" fill="none" stroke="#2e7d4f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'),
+  b:["اكتب القراءة مع التاريخ والوقت.","قِس صباحاً ومساءً قبل الدواء، لمدة أسبوع قبل موعد الطبيب.","اعرض دفتر القراءات على طبيبك في كل زيارة."]}
+];
+var si=0;
+function renderStep(){
+  var s=STEPS[si];
+  $("stepBox").innerHTML='<span class="badge">الخطوة '+(si+1)+' من 5</span>'+s.svg+'<h3>'+s.t+'</h3><ul>'+s.b.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul>';
+  $("stepDots").innerHTML=STEPS.map(function(_,i){return'<i class="'+(i<=si?"on":"")+'"></i>'}).join("");
+  $("stepPrev").disabled=si===0;
+  $("stepNext").textContent=si===4?"أنهيت المحور الأول":"التالي";
+}
+$("stepPrev").onclick=function(){if(si>0){si--;renderStep()}};
+$("stepNext").onclick=function(){if(si<4){si++;renderStep()}else{markAxis("a1",1);si=0;show("hub")}};
+
+/* ---------- axis 2: classifier (ESC 2024) ---------- */
+function classify(s,d){
+  if(s>=180||d>=110)return{c:"c-dark",t:"ارتفاع شديد",m:"أعد القياس بعد 5 دقائق من الراحة. إن بقيت القراءة بهذا المستوى، أو شعرت بألم في الصدر أو ضيق نفس أو صداع شديد أو ضعف أو تنميل، اطلب الإسعاف فوراً. وإن لم توجد أعراض، تواصل مع طبيبك اليوم."};
+  if(s<90||d<60)return{c:"c-blue",t:"منخفض",m:"إن شعرت بدوخة أو تعب أو إغماء، اجلس أو استلقِ وتواصل مع طبيبك. لا توقف دواءك من تلقاء نفسك."};
+  if(s>=140||d>=90)return{c:"c-red",t:"ارتفاع ضغط الدم",m:"هذه القراءة في نطاق ارتفاع الضغط. قِس مرة أخرى بالطريقة الصحيحة، وسجّل قراءاتك، وراجع طبيبك لتقييمها."};
+  if(s>=120||d>=70)return{c:"c-amber",t:"مرتفع",m:"أعلى من المثالي. نمط الحياة يصنع فرقاً هنا: ملح أقل، ومشي يومي، ووزن صحي. ناقش قراءاتك مع طبيبك."};
+  return{c:"c-green",t:"غير مرتفع",m:"قراءة جيدة. حافظ على عاداتك الصحية واستمر بالقياس الدوري كما ينصح طبيبك."};
+}
+$("classify").onclick=function(){
+  var s=+$("sys").value,d=+$("dia").value,box=$("bpResult");
+  if(!s||!d||s<50||s>300||d<30||d>200){box.className="result show c-amber";box.innerHTML="أدخل رقمين صحيحين، مثل 135 و85.";return}
+  if(d>=s){box.className="result show c-amber";box.innerHTML="الرقم الأعلى يكون عادة أكبر من الأدنى. تأكد من الترتيب.";return}
+  var r=classify(s,d);
+  box.className="result show "+r.c;
+  box.innerHTML="<b>"+s+"/"+d+": "+r.t+"</b><br>"+r.m;
+};
+$("a2done").onclick=function(){markAxis("a2",2);show("hub")};
+
+/* ---------- axis 3: flip cards ---------- */
+var TIPS=[
+ {i:"⏰",t:"اربط دواءك بعادة يومية",b:"خذ الدواء مع عادة ثابتة، مثل الإفطار أو تنظيف الأسنان، واضبط منبّهاً على هاتفك في الموعد نفسه كل يوم."},
+ {i:"📦",t:"استخدم علبة الأيام",b:"علبة دواء مقسّمة على أيام الأسبوع تريك فوراً إن نسيت جرعة، وتسهّل الأمر إذا كان لديك أكثر من دواء."},
+ {i:"❤️",t:"لا توقف دواءك عندما تتحسن",b:"ارتفاع الضغط غالباً بلا أعراض. القراءة الطبيعية تعني أن الدواء يعمل، لا أنك لم تعد تحتاجه. القرار للطبيب فقط."},
+ {i:"🛒",t:"جدّد دواءك قبل أن ينفد",b:"اشترِ العلبة الجديدة عندما يتبقى أسبوع في العلبة الحالية، وخذ معك ما يكفي عند السفر."},
+ {i:"🗣️",t:"تكلّم مع طبيبك",b:"إن ظهر عرض جانبي أو صعب عليك موعد الجرعة، أخبر طبيبك بدل أن توقف الدواء. غالباً يوجد حل يناسبك. وإن نسيت جرعة، لا تضاعف التالية."}
+];
+var flipped={};
+function renderFlips(){
+  var box=$("flips");
+  if(!box.childElementCount){
+    TIPS.forEach(function(tp,i){
+      var b=document.createElement("button");b.className="flip";b.type="button";
+      b.innerHTML='<div class="in"><div class="f"><div class="ic">'+tp.i+'</div><b>'+tp.t+'</b><small>المس للقراءة</small></div><div class="b"><b style="margin-bottom:6px">'+tp.t+'</b>'+tp.b+'</div></div>';
+      b.onclick=function(){b.classList.toggle("open");flipped[i]=true;updFlip()};
+      box.appendChild(b);
+    });
+  }
+  if(S.axes.a3){for(var i=0;i<5;i++)flipped[i]=true}
+  updFlip();
+}
+function updFlip(){
+  var n=Object.keys(flipped).length;
+  $("flipCount").textContent=n+" من 5";
+  $("a3done").classList.toggle("hidden",n<5);
+}
+$("a3done").onclick=function(){markAxis("a3",3);show("hub")};
+
+/* ---------- quiz ---------- */
+var QS=[
+ {q:"كم دقيقة تجلس بهدوء قبل قياس الضغط؟",o:["لا داعي للانتظار","5 دقائق","ساعة كاملة"],a:1,w:"الراحة 5 دقائق تعطي قراءة أدق."},
+ {q:"أين تكون الذراع أثناء القياس؟",o:["متدلية بجانب الجسم","مرفوعة فوق الرأس","مسنودة بمستوى القلب"],a:2,w:"الذراع المتدلية أو المرفوعة تغيّر القراءة."},
+ {q:"قراءة 145/92 في العيادة تُصنَّف حسب الإرشادات الأوروبية:",o:["غير مرتفع","مرتفع","ارتفاع ضغط الدم"],a:2,w:"140/90 فأكثر يُعد ارتفاعاً في ضغط الدم."},
+ {q:"أصبحت قراءاتك طبيعية بعد الدواء. ماذا تفعل؟",o:["أوقف الدواء لأنني شُفيت","أكمل الدواء وأعرض قراءاتي على الطبيب","أخفف الجرعة بنفسي"],a:1,w:"القراءة الطبيعية تعني أن الدواء يعمل. أي تغيير يقرره الطبيب."},
+ {q:"نسيت جرعة الأمس. ما التصرف الصحيح؟",o:["آخذ جرعتين اليوم","آخذ جرعتي المعتادة وأسأل طبيبي أو الصيدلي إن تكرر النسيان","أتوقف عن الدواء أسبوعاً"],a:1,w:"لا تضاعف الجرعة. وإن تكرر النسيان، اطلب المساعدة في التنظيم."}
+];
+var ans=[];
+function renderQuiz(){
+  ans=[];$("quizResult").className="result";$("quizSubmit").disabled=true;$("quizSubmit").classList.remove("hidden");
+  $("quizBox").innerHTML=QS.map(function(x,i){
+    return '<div class="q"><b>'+(i+1)+". "+x.q+'</b>'+x.o.map(function(o,j){return '<button class="opt" data-q="'+i+'" data-o="'+j+'">'+o+'</button>'}).join("")+'<div class="why" id="why'+i+'"></div></div>';
+  }).join("");
+}
+$("quizBox").addEventListener("click",function(e){
+  var b=e.target.closest(".opt");if(!b||b.disabled)return;
+  var i=+b.dataset.q,j=+b.dataset.o;if(ans[i]!=null)return;
+  ans[i]=j;
+  var opts=$("quizBox").querySelectorAll('.opt[data-q="'+i+'"]');
+  opts.forEach(function(o){o.disabled=true;if(+o.dataset.o===QS[i].a)o.classList.add("ok")});
+  if(j!==QS[i].a)b.classList.add("no");
+  var w=$("why"+i);w.textContent=(j===QS[i].a?"✓ صحيح. ":"✗ الإجابة الصحيحة مظللة بالأخضر. ")+QS[i].w;w.classList.add("show");
+  var done=QS.every(function(_,k){return ans[k]!=null});
+  $("quizSubmit").disabled=!done;
+});
+$("quizSubmit").onclick=function(){
+  var sc=QS.reduce(function(n,x,i){return n+(ans[i]===x.a?1:0)},0),box=$("quizResult");
+  if(S.first==null)S.first=sc;
+  S.best=Math.max(S.best||0,sc);
+  var pass=sc>=PASS;
+  send("/api/progress",{id:S.id,event:"quiz",score:sc,total:QS.length});
+  $("quizSubmit").classList.add("hidden");
+  if(pass){
+    S.passed=true;if(!S.date)S.date=new Date().toISOString();save(KEY,S);
+    send("/api/progress",{id:S.id,event:"certificate"});
+    box.className="result show c-green";
+    box.innerHTML='<b>نتيجتك '+sc+' من 5. أحسنت!</b><br>أتممت الدورة بنجاح.<div class="btns"><button class="btn" data-go="cert">افتح شهادتي</button></div>';
+  }else{
+    save(KEY,S);
+    box.className="result show c-amber";
+    box.innerHTML='<b>نتيجتك '+sc+' من 5.</b><br>تحتاج 4 على الأقل. راجع الإجابات أعلاه ثم أعد المحاولة.<div class="btns"><button class="btn" id="retry">أعد الاختبار</button></div>';
+    $("retry").onclick=function(){renderQuiz();window.scrollTo(0,0)};
+  }
+};
+
+/* ---------- certificate ---------- */
+function fmtDate(iso){
+  var d=iso?new Date(iso):new Date();
+  var m=["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];
+  return d.getDate()+" "+m[d.getMonth()]+" "+d.getFullYear();
+}
+function fit(ctx,text,max,size,weight){
+  var s=size;do{ctx.font=weight+" "+s+"px Cairo, Tahoma, Arial";s-=2}while(ctx.measureText(text).width>max&&s>20);
+}
+function drawCert(){
+  var c=$("cert"),x=c.getContext("2d"),W=c.width,H=c.height;
+  var go=function(){
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
+    x.fillStyle="#fffdfb";x.fillRect(0,0,W,H);
+    x.strokeStyle="#b3261e";x.lineWidth=14;x.strokeRect(40,40,W-80,H-80);
+    x.strokeStyle="#e8b4ae";x.lineWidth=3;x.strokeRect(70,70,W-140,H-140);
+    // heart
+    x.save();x.translate(W/2,200);x.scale(2.4,2.4);x.translate(-24,-28);
+    x.fillStyle="#b3261e";x.fill(new Path2D("M24 43s-17-10.3-17-23A9.6 9.6 0 0 1 24 13.6 9.6 9.6 0 0 1 41 20c0 12.7-17 23-17 23z"));
+    x.strokeStyle="#fff";x.lineWidth=2.6;x.lineCap="round";x.lineJoin="round";x.stroke(new Path2D("M11 25h7l3-6 4 11 3-5h9"));
+    x.restore();
+    x.direction="rtl";x.textAlign="center";x.textBaseline="middle";
+    x.fillStyle="#b3261e";x.font="800 84px Cairo, Tahoma, Arial";x.fillText("شهادة إتمام",W/2,340);
+    x.fillStyle="#6f625e";x.font="600 40px Cairo, Tahoma, Arial";x.fillText("تُمنح هذه الشهادة إلى",W/2,445);
+    x.fillStyle="#2a1f1d";fit(x,S.name,W-360,86,"800");x.fillText(S.name,W/2,550);
+    x.strokeStyle="#e8b4ae";x.lineWidth=2;x.beginPath();x.moveTo(W/2-420,615);x.lineTo(W/2+420,615);x.stroke();
+    x.fillStyle="#2a1f1d";x.font="600 42px Cairo, Tahoma, Arial";
+    x.fillText("لإتمام دورة «اعرف ضغطك» للتوعية بضغط الدم بنجاح",W/2,690);
+    x.fillStyle="#6f625e";fit(x,"بمتابعة الطبيب: د. "+S.doctor,W-360,42,"600");x.fillText("بمتابعة الطبيب: د. "+S.doctor,W/2,770);
+    x.font="400 34px Cairo, Tahoma, Arial";x.fillText(S.gov+" | "+fmtDate(S.date),W/2,840);
+    x.fillStyle="#b3261e";x.font="700 38px Cairo, Tahoma, Arial";x.fillText("سفراء القلب 2027",W/2,950);
+    x.fillStyle="#6f625e";x.font="400 28px Cairo, Tahoma, Arial";x.fillText("برعاية شركة ابن الهيثم للصناعات الدوائية",W/2,1005);
+  };
+  if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load("800 40px Cairo"),document.fonts.load("600 40px Cairo"),document.fonts.load("400 40px Cairo")]).then(go,go)}else go();
+}
+$("dl").onclick=function(){
+  var c=$("cert"),name="شهادة-"+S.name.replace(/[^؀-ۿa-zA-Z0-9 ]/g,"").replace(/\s+/g,"-")+".png";
+  if(c.toBlob){c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},"image/png")}
+  else{var a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=name;a.click()}
+};
+$("pr").onclick=function(){window.print()};
+
+/* ---------- start ---------- */
+flush();
+if(S&&S.id){show(S.passed?"hub":"hub")}else{show("login")}
+})();
+</script>
+</body>
+</html>

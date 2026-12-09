@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة متابعة الدورة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f4;--card:#fff;--ink:#2a1f1d;--muted:#6f625e;--line:#eadfda;--red:#b3261e;--green:#2e7d4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans-serif;font-size:15px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h1{font-size:1.3rem;margin:0 0 10px}
+h2{font-size:1.05rem;margin:0 0 10px}
+input,select,button{font:inherit}
+input,select{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:10px;padding:10px 18px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.err{color:var(--red);margin-top:8px;min-height:1.3em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--bg);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:1.7rem;line-height:1.2}
+.kpi span{color:var(--muted);font-size:.85rem}
+.bars div{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.88rem}
+.bars .l{width:120px;flex:none}
+.bars .t{flex:1;background:var(--bg);border-radius:6px;height:16px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--red)}
+.bars .n{width:48px;text-align:left;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:800px){.grid2{grid-template-columns:1fr 1fr}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tools input{flex:1 1 200px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem;white-space:nowrap}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+th{background:var(--bg);position:sticky;top:0}
+.ok{color:var(--green);font-weight:700}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="loginBox">
+    <h1>لوحة متابعة دورة «اعرف ضغطك»</h1>
+    <form id="lf"><input id="pw" type="password" placeholder="كلمة سر الإدارة" autocomplete="current-password"> <button class="btn">دخول</button></form>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="card">
+      <div class="tools">
+        <h1 style="flex:1;margin:0">لوحة المتابعة</h1>
+        <button class="btn ghost" id="reload">تحديث</button>
+        <button class="btn" id="csv">تنزيل Excel (CSV)</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>رحلة المشاركين</h2><div class="bars" id="funnel"></div></div>
+      <div class="card"><h2>حسب المحافظة</h2><div class="bars" id="byGov"></div></div>
+    </div>
+    <div class="card"><h2>أكثر الأطباء مشاركة (أول 15)</h2><div class="bars" id="byDoc"></div></div>
+    <div class="card">
+      <div class="tools">
+        <input id="q" placeholder="بحث باسم المريض أو الطبيب">
+        <select id="fg"><option value="">كل المحافظات</option></select>
+      </div>
+      <div class="tbl"><table><thead><tr><th>#</th><th>المريض</th><th>الطبيب</th><th>المحافظة</th><th>البدء</th><th>المرحلة</th><th>أول نتيجة</th><th>أفضل نتيجة</th><th>محاولات</th><th>الشهادة</th></tr></thead><tbody id="tb"></tbody></table></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+var rows=[],PW="";
+var STAGE=["بدأ","المحور 1","المحور 2","المحور 3","قدّم الاختبار","نال الشهادة"];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function d(iso){return iso?iso.slice(0,10):""}
+function fetchRows(){
+  return fetch("/api/admin",{headers:{"x-admin-password":PW}}).then(function(r){
+    return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j.rows});
+  });
+}
+$("lf").onsubmit=function(e){
+  e.preventDefault();PW=$("pw").value;$("err").textContent="جارٍ التحميل...";
+  fetchRows().then(function(r){rows=r;$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");render()})
+  .catch(function(er){$("err").textContent=er.message==="unauthorized"?"كلمة السر غير صحيحة":"تعذّر التحميل: "+er.message});
+};
+$("reload").onclick=function(){fetchRows().then(function(r){rows=r;render()})};
+function bars(el,pairs,max){
+  max=max||Math.max.apply(null,pairs.map(function(p){return p[1]}).concat([1]));
+  $(el).innerHTML=pairs.map(function(p){return '<div><span class="l">'+esc(p[0])+'</span><span class="t"><i style="width:'+(p[1]/max*100)+'%"></i></span><span class="n">'+p[1]+'</span></div>'}).join("")||'<div class="n">لا بيانات</div>';
+}
+function count(key){var m={};rows.forEach(function(r){m[r[key]]=(m[r[key]]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function render(){
+  var n=rows.length,cert=rows.filter(function(r){return r.certificate_at}).length;
+  var docs=new Set(rows.map(function(r){return r.doctor})).size;
+  var fs=rows.filter(function(r){return r.first_score!=null});
+  var avgF=fs.length?(fs.reduce(function(s,r){return s+r.first_score},0)/fs.length).toFixed(1):"-";
+  var tot=fs.length?fs[0].quiz_total:5;
+  $("kpis").innerHTML=[
+    [n,"مشارك بدأ الدورة"],[cert,"نال الشهادة"],[n?Math.round(cert/n*100)+"%":"-","معدل الإتمام"],
+    [docs,"طبيب (حسب الاسم المُدخل)"],[avgF+" / "+tot,"متوسط أول محاولة"]
+  ].map(function(k){return'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join("");
+  bars("funnel",STAGE.map(function(s,i){return[s,rows.filter(function(r){return r.max_step>=i}).length]}),n||1);
+  bars("byGov",count("governorate"));
+  bars("byDoc",count("doctor").slice(0,15));
+  var fg=$("fg"),cur=fg.value;
+  fg.innerHTML='<option value="">كل المحافظات</option>'+count("governorate").map(function(p){return'<option>'+esc(p[0])+'</option>'}).join("");
+  fg.value=cur;
+  table();
+}
+function filtered(){
+  var q=$("q").value.trim(),g=$("fg").value;
+  return rows.filter(function(r){return(!g||r.governorate===g)&&(!q||r.name.indexOf(q)>-1||r.doctor.indexOf(q)>-1)});
+}
+function table(){
+  var f=filtered();
+  $("tb").innerHTML=f.slice(0,500).map(function(r,i){
+    return"<tr><td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td>"+esc(r.doctor)+"</td><td>"+esc(r.governorate)+"</td><td>"+d(r.started_at)+"</td><td>"+STAGE[r.max_step]+"</td><td>"+(r.first_score==null?"":r.first_score)+"</td><td>"+(r.best_score==null?"":r.best_score)+"</td><td>"+r.quiz_attempts+"</td><td>"+(r.certificate_at?'<span class="ok">✓ '+d(r.certificate_at)+"</span>":"")+"</td></tr>";
+  }).join("")+(f.length>500?'<tr><td colspan="10">يُعرض أول 500 صف. نزّل ملف CSV لرؤية الكل.</td></tr>':"");
+}
+$("q").oninput=table;$("fg").onchange=table;
+$("csv").onclick=function(){
+  var h=["المعرف","المريض","الطبيب","المحافظة","تاريخ البدء","آخر نشاط","المرحلة","محاولات الاختبار","أول نتيجة","أفضل نتيجة","من","تاريخ الشهادة"];
+  var c=function(v){v=String(v==null?"":v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  var lines=[h.join(",")].concat(filtered().map(function(r){return[r.id,r.name,r.doctor,r.governorate,r.started_at,r.last_seen_at,STAGE[r.max_step],r.quiz_attempts,r.first_score,r.best_score,r.quiz_total,r.certificate_at].map(c).join(",")}));
+  var b=new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="course-data-"+new Date().toISOString().slice(0,10)+".csv";a.click();
+};
+})();
+</script>
+</body>
+</html>
